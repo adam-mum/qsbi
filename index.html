@@ -1,0 +1,1672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ESL Learning Hub — English lessons, quizzes, vocabulary, IELTS speaking and listening practice for Grades 1–11.">
+<title>ESL Learning Hub | Learn English with Confidence</title>
+
+<style>
+:root {
+  --navy: #17324d;
+  --blue: #2878c8;
+  --teal: #18a999;
+  --yellow: #ffd166;
+  --cream: #f6f9fc;
+  --ink: #243447;
+  --muted: #66788a;
+  --white: #fff;
+  --line: #e3eaf1;
+  --shadow: 0 10px 30px rgba(23,50,77,.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, .button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: .2s;
+}
+
+button:hover, .button:hover {
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.secondary {
+  background: #e8f3ff;
+  color: var(--blue);
+}
+
+.teal {
+  background: var(--teal);
+  color: white;
+}
+
+.yellow {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* HEADER AND NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,var(--blue),var(--teal));
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #42576b;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.menu-toggle {
+  display: none;
+  background: #edf4fa;
+  color: var(--navy);
+}
+
+/* GENERAL LAYOUT */
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.section {
+  margin: 54px 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: clamp(1.6rem,3vw,2.2rem);
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 5px 0;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 19px;
+  box-shadow: var(--shadow);
+}
+
+/* HERO SECTION */
+
+.hero {
+  margin: 28px 0 42px;
+  padding: 58px 6%;
+  border-radius: 28px;
+  background: linear-gradient(
+    120deg,
+    #17324d 0%,
+    #236da8 58%,
+    #18a999 100%
+  );
+  color: white;
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem,5vw,4rem);
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+.hero p {
+  font-size: 1.08rem;
+  max-width: 650px;
+  color: #e6f3fb;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.hero-art {
+  font-size: 8rem;
+  text-align: center;
+}
+
+.hero .secondary {
+  background: white;
+}
+
+/* GRADE SELECTOR */
+
+.grade-grid {
+  grid-template-columns: repeat(6,1fr);
+}
+
+.grade-card {
+  cursor: pointer;
+  text-align: center;
+  transition: .2s;
+  border: 2px solid transparent;
+}
+
+.grade-card:hover,
+.grade-card.active {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+}
+
+.grade-card .emoji {
+  font-size: 1.8rem;
+}
+
+.grade-card strong {
+  display: block;
+  color: var(--navy);
+  margin-top: 5px;
+}
+
+.grade-detail {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #eaf6f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* WEEKLY LESSONS */
+
+.week-grid {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.week-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.week-number {
+  font-size: .75rem;
+  color: var(--teal);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.week-card h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.week-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.week-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.week-actions button {
+  font-size: .78rem;
+  padding: 8px 10px;
+}
+
+/* IELTS SPEAKING */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.chip {
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #e8f3ff;
+  color: #245f94;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.question {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tip-list {
+  padding-left: 20px;
+}
+
+.tip-list li {
+  margin: 7px 0;
+}
+
+/* VOCABULARY */
+
+.vocab-grid {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.vocab-card {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.vocab-card .word {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.vocab-card .meaning {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.vocab-card.revealed {
+  background: #e9f8f5;
+  border-color: var(--teal);
+}
+
+/* VIDEO LIBRARY */
+
+.video-grid {
+  grid-template-columns: repeat(3,1fr);
+}
+
+.video-card video,
+.video-card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 12px;
+  background: #eaf0f5;
+}
+
+.video-card h3 {
+  margin: 10px 0 2px;
+  font-size: 1rem;
+}
+
+/* UPLOAD AREA */
+
+.upload-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.dropzone {
+  border: 2px dashed #a9c5d8;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  background: #f8fbfe;
+}
+
+.dropzone input {
+  display: block;
+  max-width: 100%;
+  margin: 13px auto;
+}
+
+.big-icon {
+  font-size: 2rem;
+}
+
+/* QUIZZES */
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 20px;
+}
+
+.quiz-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.quiz-box select,
+textarea,
+input[type=text] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd8e3;
+  border-radius: 10px;
+  background: white;
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #f4f9fd;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.correct {
+  background: #e4f7ed;
+  color: #167044;
+}
+
+.incorrect {
+  background: #fff0e8;
+  color: #9a4d20;
+}
+
+/* NOTES */
+
+.notes-area {
+  min-height: 210px;
+  resize: vertical;
+  margin: 10px 0;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 70px;
+  background: var(--navy);
+  color: #dce8f2;
+  padding: 38px 22px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: white;
+  margin-right: 13px;
+}
+
+.small {
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:950px) {
+  .week-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .grade-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 18px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    display: none;
+  }
+}
+
+@media(max-width:650px) {
+  main {
+    padding: 0 15px;
+  }
+
+  .hero {
+    padding: 38px 25px;
+  }
+
+  .grade-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .week-grid,
+  .two-col,
+  .upload-grid,
+  .quiz-layout,
+  .video-grid,
+  .vocab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER AND NAVIGATION -->
+
+<header>
+<div class="nav-wrap">
+
+<a class="brand" href="#home">
+<span class="brand-mark">✦</span>
+ESL Learning Hub
+</a>
+
+<button class="menu-toggle" id="menuToggle">
+☰ Menu
+</button>
+
+<nav id="mainNav">
+<a href="#home">Home</a>
+<a href="#grades">Grades 1–11</a>
+<a href="#ielts">IELTS Speaking</a>
+<a href="#vocabulary">Vocabulary</a>
+<a href="#videos">Video Library</a>
+<a href="#weekly">Weekly Lessons</a>
+<a href="#quizzes">Quizzes</a>
+<a href="#uploads">Upload</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<div>
+<div class="eyebrow" style="color:#a8fff0">
+Learn • Practise • Grow
+</div>
+
+<h1>English opens a world of possibilities.</h1>
+
+<p>
+Welcome to your friendly English learning space.
+Explore lessons, build vocabulary, practise listening
+and speaking, and prepare for IELTS.
+</p>
+
+<div class="hero-actions">
+<a class="button yellow" href="#grades">
+Explore your grade →
+</a>
+
+<a class="button secondary" href="#weekly">
+View 32-week course
+</a>
+</div>
+</div>
+
+<div class="hero-art">📚🌍</div>
+
+</section>
+
+<!-- GRADE SELECTOR -->
+
+<section class="section" id="grades">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Your learning path</div>
+<h2>Choose your grade</h2>
+<p class="sub">Select a grade to see a suggested learning focus.</p>
+</div>
+</div>
+
+<div class="grid grade-grid" id="gradeGrid"></div>
+
+<div class="grade-detail" id="gradeDetail">
+<strong>Choose a grade to get started.</strong>
+<span>Lessons are adaptable to each learner's level.</span>
+</div>
+
+</section>
+
+<!-- WEEKLY LESSON PLANS -->
+
+<section class="section" id="weekly">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Your 32-week journey</div>
+<h2>Weekly lesson plans</h2>
+<p class="sub">
+Every week includes a topic, lesson notes,
+a short quiz and a presentation upload shortcut.
+</p>
+</div>
+</div>
+
+<div class="grid week-grid" id="weekGrid"></div>
+
+</section>
+
+<!-- IELTS SPEAKING -->
+
+<section class="section" id="ielts">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Speak with confidence</div>
+<h2>IELTS Speaking practice</h2>
+<p class="sub">
+Build fluency, extend your answers and support your ideas.
+</p>
+</div>
+</div>
+
+<div class="two-col">
+
+<article class="card">
+
+<h3>Part 1 — Familiar topics</h3>
+
+<div class="topic-list">
+<span class="chip">Work & study</span>
+<span class="chip">Hometown</span>
+<span class="chip">Hobbies</span>
+<span class="chip">Food</span>
+<span class="chip">Daily routine</span>
+</div>
+
+<div class="question">
+<b>Do you work or are you a student?</b>
+<p class="small">What do you enjoy most about it?</p>
+</div>
+
+<div class="question">
+<b>What do you like doing in your free time?</b>
+<p class="small">How often do you do this activity?</p>
+</div>
+
+<div class="question">
+<b>Tell me about the place where you live.</b>
+<p class="small">What is the best thing about it?</p>
+</div>
+
+</article>
+
+<article class="card">
+
+<h3>Speaking tips</h3>
+
+<ul class="tip-list">
+<li>Answer the question directly.</li>
+<li>Extend answers with reasons and examples.</li>
+<li>Use linking phrases naturally.</li>
+<li>Vary your vocabulary.</li>
+<li>Record yourself and practise pronunciation.</li>
+</ul>
+
+<h3>Part 2 — Long turn prompt</h3>
+
+<p><b>Describe a skill you would like to learn.</b></p>
+
+<p class="small">
+Say what the skill is, why you want to learn it,
+how you would learn it and explain how it could help you.
+</p>
+
+</article>
+
+</div>
+</section>
+
+<!-- VOCABULARY -->
+
+<section class="section" id="vocabulary">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Words that make progress</div>
+<h2>Vocabulary builder</h2>
+<p class="sub">Choose a card to reveal its meaning and example.</p>
+</div>
+</div>
+
+<div class="grid vocab-grid" id="vocabGrid"></div>
+
+</section>
+
+<!-- VIDEO LIBRARY -->
+
+<section class="section" id="videos">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Listen and understand</div>
+<h2>Video library · Grades 1–8</h2>
+<p class="sub">
+Use short, level-appropriate clips for listening,
+vocabulary and comprehension practice.
+</p>
+</div>
+</div>
+
+<div class="grid video-grid" id="videoGrid"></div>
+
+<p class="small">
+You can add your own video files in the upload area.
+Local previews are temporary.
+</p>
+
+</section>
+
+<!-- UPLOAD AREA -->
+
+<section class="section" id="uploads">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Teacher workspace</div>
+<h2>Upload learning materials</h2>
+<p class="sub">
+Choose a presentation or a listening video.
+</p>
+</div>
+</div>
+
+<div class="grid upload-grid">
+
+<article class="dropzone">
+
+<div class="big-icon">📊</div>
+
+<h3>Presentations & lesson files</h3>
+
+<p class="small">Upload PPT, PPTX or PDF files.</p>
+
+<input type="file"
+id="presentationInput"
+accept=".ppt,.pptx,.pdf">
+
+<button class="primary" id="presentationUpload">
+Add presentation
+</button>
+
+<p id="presentationStatus" class="small"></p>
+
+</article>
+
+<article class="dropzone">
+
+<div class="big-icon">🎬</div>
+
+<h3>Listening videos</h3>
+
+<p class="small">Upload MP4, WebM or Ogg files.</p>
+
+<input type="file"
+id="videoInput"
+accept="video/mp4,video/webm,video/ogg">
+
+<button class="teal" id="videoUpload">
+Add video to library
+</button>
+
+<p id="videoStatus" class="small"></p>
+
+</article>
+
+</div>
+
+<p class="small">
+For permanent online storage, connect these controls
+to a secure backend.
+</p>
+
+</section>
+
+<!-- QUIZ SECTION -->
+
+<section class="section" id="quizzes">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Check what you know</div>
+<h2>Interactive weekly quiz</h2>
+<p class="sub">
+Choose a week and answer its question.
+</p>
+</div>
+</div>
+
+<div class="quiz-layout">
+
+<div class="quiz-box">
+
+<label for="quizWeek"><b>Select a weekly quiz</b></label>
+
+<select id="quizWeek"></select>
+
+<div id="quizContent" style="margin-top:18px"></div>
+
+<div id="quizFeedback"></div>
+
+</div>
+
+<aside class="card">
+
+<h3>How to use the quizzes</h3>
+
+<ol class="tip-list">
+<li>Review lesson notes first.</li>
+<li>Read all options carefully.</li>
+<li>Submit your answer.</li>
+<li>Review your mistakes.</li>
+</ol>
+
+</aside>
+
+</div>
+</section>
+
+<!-- LESSON NOTES -->
+
+<section class="section" id="notes">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Teacher & learner notebook</div>
+<h2>Lesson notes</h2>
+<p class="sub">Write and save notes for each week.</p>
+</div>
+</div>
+
+<div class="card">
+
+<label for="notesWeek"><b>Lesson week</b></label>
+
+<select id="notesWeek"></select>
+
+<textarea
+id="notesArea"
+class="notes-area"
+placeholder="Write lesson aims, target language, examples, activities and homework here...">
+</textarea>
+
+<button class="primary" id="saveNotes">
+Save notes in this browser
+</button>
+
+<span class="small" id="notesStatus"></span>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-inner">
+
+<div>
+<h3>ESL Learning Hub</h3>
+<p>Small steps. Strong English. Bright futures.</p>
+<p class="small">
+© <span id="year"></span> ESL Learning Hub.
+</p>
+</div>
+
+<div>
+<b>Explore</b>
+<p>
+<a href="#grades">Grades</a>
+<a href="#weekly">Lessons</a>
+<a href="#ielts">IELTS</a>
+<a href="#videos">Videos</a>
+</p>
+</div>
+
+<div>
+<b>Contact</b>
+<p>Replace with your school or teacher email.</p>
+<a href="mailto:hello@example.com">hello@example.com</a>
+</div>
+
+</div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+
+// ====================================================
+// CURRICULUM DATA
+// Each week includes a unique topic and sample quiz.
+// ====================================================
+
+const curriculum = [
+
+["Greetings & Introductions","Speaking",
+"Practise saying hello, giving your name and asking another person's name.",
+"Which phrase is a greeting?",
+["Good morning","Good night forever","See you yesterday"],0],
+
+["Classroom Language","Communication",
+"Learn instructions such as listen, repeat, open your book and work in pairs.",
+"What does 'open your book' mean?",
+["Close the door","Open your book","Stand up"],1],
+
+["Numbers, Dates & Time","Everyday English",
+"Say numbers, days, months, dates and simple times.",
+"Which day comes after Monday?",
+["Sunday","Tuesday","Friday"],1],
+
+["Family & Relationships","People",
+"Describe family members and use basic possessive forms.",
+"My mother's brother is my...",
+["uncle","cousin","nephew"],0],
+
+["Daily Routines","Present simple",
+"Talk about everyday activities and use routine verbs.",
+"Choose the correct sentence.",
+["She get up at seven.","She gets up at seven.","She getting up at seven."],1],
+
+["Food & Drinks","Food",
+"Name food and drinks, express likes and dislikes.",
+"Which is a drink?",
+["Bread","Juice","Rice"],1],
+
+["Describing People","Adjectives",
+"Use appearance and personality adjectives.",
+"Which word describes personality?",
+["Friendly","Tall","Curly"],0],
+
+["Places in Town","Places",
+"Identify common town places and ask for directions.",
+"Where can you borrow a book?",
+["Library","Bakery","Cinema"],0],
+
+["My Home","There is / are",
+"Describe rooms and furniture.",
+"Choose the correct phrase.",
+["There are a kitchen.","There is a kitchen.","There be kitchen."],1],
+
+["Hobbies & Free Time","Speaking",
+"Talk about interests and activities you enjoy.",
+"Which question asks about a hobby?",
+["What do you do for fun?","Where is the bank?","How old is the building?"],0],
+
+["Clothes & Shopping","Functional language",
+"Describe clothes and practise shopping dialogues.",
+"A shop assistant asks, 'Can I help you?' You can say...",
+["Yes, I'm looking for a T-shirt.","Yesterday was sunny.","I live near school."],0],
+
+["Weather & Seasons","Descriptions",
+"Describe today's weather and compare seasons.",
+"If it is raining, you need...",
+["Sunglasses only","An umbrella","A swimsuit"],1],
+
+["Animals & Nature","Nature",
+"Describe animals, habitats and nature.",
+"A dolphin lives in...",
+["the sea","a desert","a tree"],0],
+
+["Sports & Health","Health",
+"Name sports and discuss healthy habits.",
+"Which sentence expresses ability?",
+["I can swim.","I am swim.","I swimming can."],0],
+
+["Transport & Travel","Travel",
+"Talk about transport and travel plans.",
+"You usually catch a train at a...",
+["station","hospital","museum"],0],
+
+["Past Events","Past simple",
+"Describe completed events using past forms.",
+"What is the past of go?",
+["goed","went","gone yesterday"],1],
+
+["Celebrations & Traditions","Culture",
+"Describe special days and celebrations.",
+"Which phrase is an invitation?",
+["Would you like to come?","I came last year.","It is on the table."],0],
+
+["Technology & Communication","Technology",
+"Discuss devices and responsible digital habits.",
+"Which device is used to make a call?",
+["Smartphone","Plate","Pillow"],0],
+
+["Education & Learning","Education",
+"Talk about school subjects and learning preferences.",
+"Which phrase gives an opinion?",
+["I believe that...","Turn left.","It weighs five kilos."],0],
+
+["Jobs & Careers","Work",
+"Describe jobs, skills and career interests.",
+"A person who teaches students is a...",
+["teacher","pilot","farmer"],0],
+
+["Comparing Things","Comparatives",
+"Compare places, objects and experiences.",
+"Which sentence is correct?",
+["A train is faster than a bicycle.","A train is fast than a bicycle.","A train faster a bicycle."],0],
+
+["Giving Directions","Functional language",
+"Give directions using turn left, go straight and next to.",
+"'Turn right' means...",
+["Go to the right","Stop moving","Go backwards"],0],
+
+["Environment & Sustainability","Environment",
+"Discuss recycling and protecting the planet.",
+"Which action helps reduce waste?",
+["Reuse a bottle","Drop litter","Leave lights on"],0],
+
+["Media & Entertainment","Media",
+"Discuss films, books, music and preferences.",
+"Which phrase expresses a preference?",
+["I'd rather watch a comedy.","The bus is late.","There are two windows."],0],
+
+["Experiences & Achievements","Present perfect",
+"Talk about experiences using present perfect forms.",
+"Choose the correct form.",
+["I have visited London.","I has visit London.","I have visit London yesterday."],0],
+
+["Problem Solving","Modal verbs",
+"Make suggestions, ask for help and discuss solutions.",
+"Which phrase makes a suggestion?",
+["You should ask for help.","I asked yesterday.","She is a doctor."],0],
+
+["Culture & Global Citizenship","Culture",
+"Compare cultural practices respectfully.",
+"A respectful discussion includes...",
+["Listening to different views","Interrupting everyone","Making unfair assumptions"],0],
+
+["Science & Inventions","Science",
+"Describe inventions and discoveries.",
+"An invention is...",
+["a new device or method","a type of weather","a family member"],0],
+
+["News & Current Issues","Critical thinking",
+"Identify facts and opinions.",
+"A fact is...",
+["something that can be checked","always a personal feeling","a guess"],0],
+
+["Future Plans & Goals","Future forms",
+"Talk about intentions, predictions and goals.",
+"Which sentence describes a plan?",
+["I'm going to study tonight.","I studied last night.","I study every Monday."],0],
+
+["Discussion & Presentation Skills","Speaking",
+"Organise ideas and give a short presentation.",
+"A good presentation usually has...",
+["an introduction, main points and conclusion","only unrelated facts","no clear topic"],0],
+
+["Review & Assessment","Integrated skills",
+"Review vocabulary, grammar, listening, reading, writing and speaking.",
+"What is the best way to improve?",
+["Practise regularly and reflect","Never review mistakes","Memorise without understanding"],0]
+
+].map((w,i)=>({
+week:i+1,
+title:w[0],
+subject:w[1],
+notes:w[2],
+question:w[3],
+options:w[4],
+answer:w[5]
+}));
+
+// ====================================================
+// GRADES 1–11
+// ====================================================
+
+const gradeInfo = [
+
+["Grade 1","Sounds, alphabet, greetings and classroom words","🔤"],
+["Grade 2","Everyday vocabulary, numbers, colours and sentences","🎨"],
+["Grade 3","Descriptions, family, routines and dialogues","🧩"],
+["Grade 4","Present simple, places, hobbies and reading","🚀"],
+["Grade 5","Past events, food, travel and paragraph building","🌟"],
+["Grade 6","Everyday communication, grammar and short texts","📘"],
+["Grade 7","Fluency, vocabulary, reading and listening","🎧"],
+["Grade 8","Opinions, narratives, projects and speaking","💡"],
+["Grade 9","Complex sentences and integrated skills","🧠"],
+["Grade 10","Academic vocabulary and presentation skills","🎓"],
+["Grade 11","Advanced communication and IELTS foundations","🏆"]
+
+];
+
+// ====================================================
+// VOCABULARY DATA
+// ====================================================
+
+const vocabulary = [
+
+["Hello","A friendly greeting.","Hello, how are you?","Everyday"],
+["Curious","Wanting to learn or know more.","The curious student asked a question.","Personality"],
+["Journey","Travel from one place to another.","Our journey took two hours.","Travel"],
+["Improve","To become or make something better.","I practise to improve my English.","Learning"],
+["Reliable","Someone or something you can trust.","She is a reliable friend.","Personality"],
+["Environment","The natural world around us.","We should protect the environment.","Nature"],
+["Opportunity","A chance to do something.","The course is a great opportunity.","Academic"],
+["Achievement","Something successful that you have done.","Passing the exam was an achievement.","Academic"]
+
+];
+
+// ====================================================
+// SAMPLE VIDEO LIBRARY
+// ====================================================
+
+const sampleVideos = [
+
+["Grade 1","Hello and introductions","Greeting words and names"],
+["Grade 2","Colours around us","Listen and identify colours"],
+["Grade 3","My family","Family words and descriptions"],
+["Grade 4","A day at school","School routines and classroom objects"],
+["Grade 5","At the market","Food words and simple conversations"],
+["Grade 6","A trip to the zoo","Animals, habitats and details"],
+["Grade 7","Weekend plans","Future arrangements and listening"],
+["Grade 8","A short interview","Opinions and key information"]
+
+];
+
+// ====================================================
+// HELPER FUNCTION
+// ====================================================
+
+const $ = selector => document.querySelector(selector);
+
+// ====================================================
+// RENDER GRADE SELECTOR
+// ====================================================
+
+function renderGrades() {
+
+  $("#gradeGrid").innerHTML = gradeInfo.map((g,i) => `
+    <button class="card grade-card ${i===0?'active':''}"
+      data-grade="${i}">
+      <span class="emoji">${g[2]}</span>
+      <strong>${g[0]}</strong>
+    </button>
+  `).join("");
+
+  $("#gradeGrid").querySelectorAll("[data-grade]").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+      document.querySelectorAll(".grade-card")
+        .forEach(x => x.classList.remove("active"));
+
+      btn.classList.add("active");
+
+      const g = gradeInfo[Number(btn.dataset.grade)];
+
+      $("#gradeDetail").innerHTML = `
+        <strong>${g[0]} learning focus</strong>
+        <span>${g[1]}</span>
+      `;
+
+    });
+
+  });
+
+  $("#gradeDetail").innerHTML = `
+    <strong>${gradeInfo[0][0]} learning focus</strong>
+    <span>${gradeInfo[0][1]}</span>
+  `;
+
+}
+
+// ====================================================
+// RENDER 32 WEEK LESSONS
+// ====================================================
+
+function renderWeeks() {
+
+  $("#weekGrid").innerHTML = curriculum.map(w => `
+
+    <article class="card week-card">
+
+      <span class="week-number">
+        Week ${w.week} · ${w.subject}
+      </span>
+
+      <h3>${w.title}</h3>
+
+      <p>${w.notes}</p>
+
+      <div class="week-actions">
+
+        <button class="secondary" data-notes="${w.week}">
+          Lesson notes
+        </button>
+
+        <button class="primary" data-quiz="${w.week}">
+          Quiz
+        </button>
+
+        <button class="teal" data-upload="${w.week}">
+          Upload presentation
+        </button>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+  document.querySelectorAll("[data-notes]").forEach(btn => {
+
+    btn.onclick = () => {
+      $("#notesWeek").value = btn.dataset.notes;
+      loadNotes();
+      $("#notes").scrollIntoView({behavior:"smooth"});
+    };
+
+  });
+
+  document.querySelectorAll("[data-quiz]").forEach(btn => {
+
+    btn.onclick = () => {
+      $("#quizWeek").value = btn.dataset.quiz;
+      renderQuiz();
+      $("#quizzes").scrollIntoView({behavior:"smooth"});
+    };
+
+  });
+
+  document.querySelectorAll("[data-upload]").forEach(btn => {
+
+    btn.onclick = () => {
+      $("#presentationInput").click();
+      $("#presentationStatus").textContent =
+        `Choose a file for Week ${btn.dataset.upload}.`;
+    };
+
+  });
+
+}
+
+// ====================================================
+// RENDER VOCABULARY FLASHCARDS
+// ====================================================
+
+function renderVocabulary() {
+
+  $("#vocabGrid").innerHTML = vocabulary.map((v,i) => `
+
+    <button class="card vocab-card" data-vocab="${i}">
+
+      <span class="small">${v[3]}</span>
+
+      <span class="word">${v[0]}</span>
+
+      <span class="meaning">
+        Tap to reveal meaning
+      </span>
+
+    </button>
+
+  `).join("");
+
+  document.querySelectorAll("[data-vocab]").forEach(btn => {
+
+    btn.onclick = () => {
+
+      const v = vocabulary[Number(btn.dataset.vocab)];
+
+      btn.classList.toggle("revealed");
+
+      btn.querySelector(".meaning").textContent =
+        btn.classList.contains("revealed")
+        ? `${v[1]} ${v[2]}`
+        : "Tap to reveal meaning";
+
+    };
+
+  });
+
+}
+
+// ====================================================
+// RENDER VIDEO LIBRARY
+// ====================================================
+
+function renderVideos() {
+
+  $("#videoGrid").innerHTML = sampleVideos.map(v => `
+
+    <article class="card video-card">
+
+      <div style="
+        aspect-ratio:16/9;
+        background:#eaf3f8;
+        border-radius:12px;
+        display:grid;
+        place-items:center;
+        font-size:2.5rem">
+        ▶️
+      </div>
+
+      <h3>${v[0]} · ${v[1]}</h3>
+
+      <p>${v[2]}</p>
+
+      <p class="small">
+        Sample placeholder — add a video file below.
+      </p>
+
+    </article>
+
+  `).join("");
+
+}
+
+// ====================================================
+// QUIZ SYSTEM
+// ====================================================
+
+function initQuizSelectors() {
+
+  const opts = curriculum.map(w => `
+    <option value="${w.week}">
+      Week ${w.week}: ${w.title}
+    </option>
+  `).join("");
+
+  $("#quizWeek").innerHTML = opts;
+  $("#notesWeek").innerHTML = opts;
+
+  $("#quizWeek").addEventListener("change",renderQuiz);
+  $("#notesWeek").addEventListener("change",loadNotes);
+
+  renderQuiz();
+  loadNotes();
+
+}
+
+function renderQuiz() {
+
+  const w = curriculum[Number($("#quizWeek").value || 1)-1];
+
+  $("#quizFeedback").innerHTML = "";
+
+  $("#quizContent").innerHTML = `
+
+    <p class="small">
+      Week ${w.week} · ${w.subject}
+    </p>
+
+    <h3>${w.question}</h3>
+
+    <form id="quizForm">
+
+      ${w.options.map((o,i) => `
+        <label class="option">
+          <input type="radio" name="answer" value="${i}">
+          <span>${o}</span>
+        </label>
+      `).join("")}
+
+      <button class="primary" type="submit">
+        Check my answer
+      </button>
+
+    </form>
+
+  `;
+
+  $("#quizForm").addEventListener("submit",e => {
+
+    e.preventDefault();
+
+    const chosen = new FormData(e.currentTarget).get("answer");
+
+    if(chosen === null) {
+
+      $("#quizFeedback").innerHTML = `
+        <div class="feedback incorrect">
+          Please choose an answer first.
+        </div>
+      `;
+
+      return;
+    }
+
+    const correct = Number(chosen) === w.answer;
+
+    $("#quizFeedback").innerHTML = `
+
+      <div class="feedback ${correct?'correct':'incorrect'}">
+
+        ${correct
+          ? "Correct! Well done. You earned 1 point."
+          : "Not quite. Review the lesson notes and try again."}
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+// ====================================================
+// LESSON NOTES — LOCAL BROWSER STORAGE
+// ====================================================
+
+function notesKey() {
+  return `eslhub-week-${$("#notesWeek").value}`;
+}
+
+function loadNotes() {
+
+  const w = curriculum[
+    Number($("#notesWeek").value || 1)-1
+  ];
+
+  $("#notesArea").value =
+    localStorage.getItem(notesKey()) ||
+    `Week ${w.week}: ${w.title}
+
+Lesson focus:
+${w.notes}
+
+Target language:
+
+Practice activities:
+
+Homework:
+`;
+
+}
+
+$("#saveNotes").addEventListener("click", () => {
+
+  localStorage.setItem(notesKey(),$("#notesArea").value);
+
+  $("#notesStatus").textContent =
+    "Saved on this browser.";
+
+});
+
+// ====================================================
+// PRESENTATION UPLOAD
+// This currently selects files only.
+// Connect a backend for permanent storage.
+// ====================================================
+
+$("#presentationUpload").addEventListener("click", () => {
+
+  const file = $("#presentationInput").files[0];
+
+  if(!file) {
+    showToast("Please select a presentation first.");
+    return;
+  }
+
+  $("#presentationStatus").textContent =
+    `Selected: ${file.name} (${Math.round(file.size/1024)} KB). Connect a backend to store it permanently.`;
+
+});
+
+// ====================================================
+// VIDEO UPLOAD AND LOCAL PREVIEW
+// ====================================================
+
+$("#videoUpload").addEventListener("click", () => {
+
+  const file = $("#videoInput").files[0];
+
+  if(!file) {
+    showToast("Please select a video first.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  const card = document.createElement("article");
+  card.className = "card video-card";
+
+  const video = document.createElement("video");
+  video.controls = true;
+  video.src = url;
+
+  const title = document.createElement("h3");
+  title.textContent = file.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = "Local preview · Grades 1–8";
+
+  card.append(video,title,desc);
+
+  $("#videoGrid").prepend(card);
+
+  $("#videoStatus").textContent =
+    `Preview added: ${file.name}. It is not uploaded to a server.`;
+
+});
+
+// ====================================================
+// NOTIFICATION
+// ====================================================
+
+function showToast(message) {
+
+  const toast = $("#toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  },2800);
+
+}
+
+// ====================================================
+// MOBILE NAVIGATION
+// ====================================================
+
+$("#menuToggle").addEventListener("click", () => {
+
+  $("#mainNav").classList.toggle("open");
+
+});
+
+$("#mainNav").querySelectorAll("a").forEach(a => {
+
+  a.addEventListener("click", () => {
+    $("#mainNav").classList.remove("open");
+  });
+
+});
+
+// ====================================================
+// INITIALISE WEBSITE
+// ====================================================
+
+$("#year").textContent = new Date().getFullYear();
+
+renderGrades();
+renderWeeks();
+renderVocabulary();
+renderVideos();
+initQuizSelectors();
+
+</script>
+
+</body>
+</html>
