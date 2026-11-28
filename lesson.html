@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>32-Week Lesson Plans | ESL Learning Hub (Grades 1–11)</title>
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES & BASE STYLES (Blue / Green / Yellow Accents)
+       ========================================================================== */
+    :root {
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+
+      --green: #059669;
+      --green-dark: #047857;
+      --green-soft: #ecfdf5;
+
+      --yellow: #d97706;
+      --yellow-bright: #f59e0b;
+      --yellow-soft: #fffbeb;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--blue);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.8rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* ==========================================================================
+       3. PAGE BANNER & FILTER CONTROLS
+       ========================================================================== */
+    .page-banner {
+      background: linear-gradient(125deg, var(--blue-dark) 0%, var(--blue) 60%, var(--green) 100%);
+      color: #ffffff;
+      padding: 2.75rem 0;
+    }
+
+    .page-banner .eyebrow {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.24);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-banner h1 {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-banner p {
+      color: #e2e8f0;
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    main {
+      padding: 2.25rem 0 3.5rem;
+    }
+
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-btn {
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .skill-btn:hover {
+      border-color: var(--green);
+    }
+
+    .skill-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .results-count {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       4. CELTA LESSON PLAN WORKSPACE (4 STAGES)
+       ========================================================================== */
+    .celta-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--yellow-bright);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.25rem;
+    }
+
+    .celta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badges-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .badge-week {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .badge-grade {
+      background: var(--yellow-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .badge-skill {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .celta-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    .celta-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .stage-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stage-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .stage-1 .stage-tag { background: var(--yellow-soft); color: #92400e; }
+    .stage-2 .stage-tag { background: var(--blue-soft); color: var(--blue); }
+    .stage-3 .stage-tag { background: var(--green-soft); color: var(--green-dark); }
+    .stage-4 .stage-tag { background: #ede9fe; color: #5b21b6; }
+
+    .stage-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stage-card h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .stage-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stage-interaction {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. WEEKLY LESSON CARDS GRID
+       ========================================================================== */
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-title-row h2 {
+      font-size: 1.45rem;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+
+    .lesson-card.selected {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+
+    .lesson-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .lesson-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-soft {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #bfdbfe;
+    }
+
+    .btn-soft:hover {
+      background: #dbeafe;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    @media print {
+      header, .filter-card, .lessons-grid, .section-title-row, .card-actions, footer {
+        display: none !important;
+      }
+      .celta-panel {
+        border: 1px solid #000;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION
+       ======================================================================== -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">G1–G11</span>
+        <span>ESL Learning Hub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="lessons.html" class="active">Lessons</a>
+        <a href="index.html#ielts">IELTS Speaking</a>
+        <a href="index.html#vocabulary">Vocabulary</a>
+        <a href="index.html#videos">Video Library</a>
+        <a href="index.html#quizzes">Quizzes</a>
+        <a href="index.html#upload">Upload</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE BANNER
+       ======================================================================== -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">CELTA Lesson Framework • 32 Weeks • Grades 1–11</span>
+      <h1>ESL Lesson Plans & Classroom Stages</h1>
+      <p>
+        Filter lessons by grade (1–11) and language skill tag, then open any week to view a full
+        four-stage CELTA lesson plan: Lead-in, Presentation, Controlled Practice, and Freer Practice.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+
+      <!-- ====================================================================
+           FILTERS: GRADE 1–11, SKILL TAGS & SEARCH
+           ==================================================================== -->
+      <section class="filter-card" aria-label="Lesson Filters">
+        <span class="filter-label">1. Filter by Grade (1–11)</span>
+        <div class="grade-pills" id="gradeFilterBar"></div>
+
+        <span class="filter-label">2. Filter by Skill Tag</span>
+        <div class="skill-pills" id="skillFilterBar"></div>
+
+        <div class="toolbar-row">
+          <input
+            type="search"
+            id="lessonSearch"
+            class="search-input"
+            placeholder="Search lesson title, grammar point, or topic..."
+            aria-label="Search lessons"
+          />
+          <span class="results-count" id="resultsCount">Showing 32 of 32 weekly lessons</span>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           ACTIVE CELTA LESSON PLAN VIEWER (4 STAGES)
+           ==================================================================== -->
+      <section class="celta-panel" id="celtaViewer" aria-live="polite">
+        <div class="celta-top">
+          <div>
+            <div class="badges-inline">
+              <span class="badge-week" id="activeWeekBadge">WEEK 1</span>
+              <span class="badge-grade" id="activeGradeBadge">Grades 1–2 (Pre-A1)</span>
+              <span class="badge-skill" id="activeSkillBadge">Speaking</span>
+            </div>
+            <h2 id="activeLessonTitle">Greetings & Introductions</h2>
+            <p id="activeLessonAim" style="color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem;"></p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-soft" onclick="window.print()">Print Plan</button>
+            <a href="index.html#quizzes" class="btn btn-green">Go to Quiz</a>
+            <a href="index.html#upload" class="btn btn-blue">Upload Slides</a>
+          </div>
+        </div>
+
+        <div class="celta-meta-strip">
+          <div><strong>Target Language / Focus:</strong> <span id="metaTargetLang"></span></div>
+          <div><strong>Materials Needed:</strong> <span id="metaMaterials"></span></div>
+          <div><strong>Anticipated Challenge & Fix:</strong> <span id="metaChallenge"></span></div>
+        </div>
+
+        <div class="celta-stages-grid">
+          <article class="stage-card stage-1">
+            <div class="stage-header">
+              <span class="stage-tag">Stage 1 • Lead-in</span>
+              <span class="stage-time">5–7 mins</span>
+            </div>
+            <h3>Activate Prior Knowledge & Hook</h3>
+            <p id="stageLeadInText"></p>
+            <div class="stage-interaction" id="stageLeadInPattern"></div>
+          </article>
+
+          <article class="stage-card stage-2">
+            <div class="stage-header">
+              <span class="stage-tag">Stage 2 • Presentation</span>
+              <span class="stage-time">10–12 mins</span>
+            </div>
+            <h3>Clarify Meaning, Form & Pronunciation</h3>
+            <p id="stagePresentationText"></p>
+            <div class="stage-interaction" id="stagePresentationPattern"></div>
+          </article>
+
+          <article class="stage-card stage-3">
+            <div class="stage-header">
+              <span class="stage-tag">Stage 3 • Controlled Practice</span>
+              <span class="stage-time">10 mins</span>
+            </div>
+            <h3>Guided Accuracy & Scaffolding</h3>
+            <p id="stageControlledText"></p>
+            <div class="stage-interaction" id="stageControlledPattern"></div>
+          </article>
+
+          <article class="stage-card stage-4">
+            <div class="stage-header">
+              <span class="stage-tag">Stage 4 • Freer Practice</span>
+              <span class="stage-time">12–15 mins</span>
+            </div>
+            <h3>Communicative Output & Fluency</h3>
+            <p id="stageFreerText"></p>
+            <div class="stage-interaction" id="stageFreerPattern"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FILTERED LESSON PLAN CARDS GRID
+           ==================================================================== -->
+      <div class="section-title-row">
+        <h2>32-Week Lesson Plan Directory</h2>
+        <span style="font-size: 0.85rem; color: var(--muted);">Click "View CELTA Plan" on any card to load its 4 stages above.</span>
+      </div>
+      <div class="lessons-grid" id="lessonsGrid"></div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 ESL Learning Hub • Grades 1–11 Lesson Plans</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="index.html#ielts">IELTS Speaking</a>
+        <a href="index.html#videos">Video Library</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: FILTERS, SKILL TAGS & 32-WEEK CELTA LESSON GENERATOR
+       ======================================================================== -->
+  <script>
+    const SKILL_TAGS = ["Speaking", "Grammar", "Vocabulary", "Reading", "Listening", "Writing", "Exam Prep"];
+
+    // Grade band mapping so each of the 32 weeks aligns with Grade 1–11 filters
+    function getGradeBandForWeek(weekNum) {
+      if (weekNum <= 4) return { grades: [1, 2], label: "Grades 1–2 (Pre-A1)" };
+      if (weekNum <= 8) return { grades: [3, 4], label: "Grades 3–4 (A1)" };
+      if (weekNum <= 14) return { grades: [5, 6], label: "Grades 5–6 (A2)" };
+      if (weekNum <= 20) return { grades: [7, 8], label: "Grades 7–8 (A2+–B1)" };
+      if (weekNum <= 26) return { grades: [9, 10], label: "Grades 9–10 (B1–B2)" };
+      return { grades: [10, 11], label: "Grades 10–11 (B2–B2+)" };
+    }
+
+    const baseWeeks = [
+      { week: 1, title: "Greetings & Introductions", primarySkill: "Speaking", secondarySkill: "Vocabulary", target: "Hello / Hi / Good morning; My name is...; How are you?", materials: "Name cards, greeting flashcards, board", challenge: "Shy learners answering with single words; model full short sentences first." },
+      { week: 2, title: "Family & Home", primarySkill: "Vocabulary", secondarySkill: "Speaking", target: "Mother, father, brother, sister, kitchen, bedroom; This is my...", materials: "Family/house picture cards, mini-drawings", challenge: "Confusing sibling terms; use clear visual family tree prompts." },
+      { week: 3, title: "Numbers, Time & Days", primarySkill: "Listening", secondarySkill: "Vocabulary", target: "Numbers 1–100, days of the week, It's [time] o'clock", materials: "Clock face cutout, number cards, audio/clapping", challenge: "Mixing up 'thirteen' vs. 'thirty'; drill word stress clearly." },
+      { week: 4, title: "Verb 'To Be' in Action", primarySkill: "Grammar", secondarySkill: "Writing", target: "I am / He is / She is / We are / They are (+ negatives & questions)", materials: "Pronoun-verb matching cards, sentence strips", challenge: "Dropping 'is/are' before adjectives; finger-count words on hand." },
+      { week: 5, title: "Daily Routines & Habits", primarySkill: "Grammar", secondarySkill: "Speaking", target: "Present Simple affirmative/negative; always, usually, sometimes", materials: "Daily routine timeline cards, habit survey sheet", challenge: "Forgetting third-person '-s' (he wakes up); highlight '-s' in color." },
+      { week: 6, title: "Around Town & Directions", primarySkill: "Speaking", secondarySkill: "Listening", target: "Next to, opposite, between, turn left/right, Where is the...?", materials: "Simple town map handout, location cards", challenge: "Confusing left and right; gesture physically while drilling." },
+      { week: 7, title: "Food, Markets & Ordering", primarySkill: "Vocabulary", secondarySkill: "Speaking", target: "Apples, rice, milk, bread; Can I have..., please? How much is...?", materials: "Food flashcards, play price tags", challenge: "Polite intonation when requesting; model rising/falling patterns." },
+      { week: 8, title: "Past Simple Stories", primarySkill: "Grammar", secondarySkill: "Reading", target: "Regular (-ed) and key irregular verbs (went, saw, ate, had)", materials: "Short past-tense story, verb pair cards", challenge: "Over-generalizing '-ed' (goed); group irregular verbs by sound." },
+      { week: 9, title: "Weather & Seasons", primarySkill: "Listening", secondarySkill: "Vocabulary", target: "Sunny, rainy, windy, snowy, spring/summer/autumn/winter", materials: "Weather map, seasonal outfit cutouts", challenge: "Pronouncing 'th' in weather/autumn; use gentle tongue-tip cue." },
+      { week: 10, title: "Hobbies & Free Time", primarySkill: "Speaking", secondarySkill: "Writing", target: "Like / love / enjoy + verb-ing; What do you do after school?", materials: "Hobby icons, weekend poll grid", challenge: "Using base verb instead of -ing after 'enjoy'; contrast examples." },
+      { week: 11, title: "Actions Happening Now", primarySkill: "Grammar", secondarySkill: "Listening", target: "Present Continuous (am/is/are + verb-ing) vs. Present Simple", materials: "Busy classroom/park scene image, action mime slips", challenge: "Using continuous for permanent habits; compare 'now' vs. 'every day'." },
+      { week: 12, title: "Short Fiction & Character Traits", primarySkill: "Reading", secondarySkill: "Vocabulary", target: "Brave, curious, helpful, shy; finding explicit & implied traits", materials: "Short narrative text (120–200 words), trait word bank", challenge: "Guessing without text evidence; require students to point to lines." },
+      { week: 13, title: "Comparatives & Superlatives", primarySkill: "Grammar", secondarySkill: "Speaking", target: "-er / more... than; the -est / the most... (good -> better -> best)", materials: "Animal/city fact cards, ranking chart", challenge: "Double marking ('more bigger'); show one rule per adjective length." },
+      { week: 14, title: "Travel & Transportation", primarySkill: "Vocabulary", secondarySkill: "Listening", target: "Train, ticket, platform, delay, arrive, depart", materials: "Sample timetable/ticket, station announcement script", challenge: "Missing numbers in listening; pre-teach key numbers and time slots." },
+      { week: 15, title: "Future Plans & Predictions", primarySkill: "Grammar", secondarySkill: "Speaking", target: "Be going to (planned intentions) vs. will (spontaneous/predictions)", materials: "Calendar/weekend plan cards, prediction prompts", challenge: "Choosing between 'going to' and 'will'; give clear context clues." },
+      { week: 16, title: "Life Experiences (Present Perfect)", primarySkill: "Grammar", secondarySkill: "Speaking", target: "Have/has + past participle with ever, never, already, yet", materials: "'Find Someone Who' experience grid, participle cards", challenge: "Confusing Past Simple (when) with Present Perfect (experience)." },
+      { week: 17, title: "Health, Wellness & Advice", primarySkill: "Speaking", secondarySkill: "Vocabulary", target: "Headache, sore throat, rest, stay hydrated; You should / shouldn't", materials: "Symptom cards, advice matching strips", challenge: "Sounding overly commanding; contrast 'should' (advice) vs. 'must' (rule)." },
+      { week: 18, title: "Informational Reading: Science & Nature", primarySkill: "Reading", secondarySkill: "Vocabulary", target: "Habitat, migrate, adapt, survive; skimming & scanning headings", materials: "Short science article with subheadings, fact-check table", challenge: "Reading every word slowly; time a 60-second skim for main gist." },
+      { week: 19, title: "Modal Verbs of Rules & Ability", primarySkill: "Grammar", secondarySkill: "Writing", target: "Can/could (ability/permission), have to / don't have to, mustn't", materials: "School/club rule cards, permission scenarios", challenge: "'Don't have to' vs. 'mustn't'; clarify no obligation vs. prohibition." },
+      { week: 20, title: "Writing Emails & Messages", primarySkill: "Writing", secondarySkill: "Vocabulary", target: "Subject lines, polite openings/closings, clear requests & reasons", materials: "Model informal/school email, jumbled email parts", challenge: "Run-on sentences in messages; model short, clear sentences." },
+      { week: 21, title: "Ongoing Past Scenes (Past Continuous)", primarySkill: "Grammar", secondarySkill: "Reading", target: "Was/were + verb-ing interrupted by Past Simple with when/while", materials: "Mystery/accident picture sequence, clause-combining cards", challenge: "Mixing up 'when' and 'while' clauses; draw timeline arrows on board." },
+      { week: 22, title: "Shopping, Prices & Bargains", primarySkill: "Listening", secondarySkill: "Speaking", target: "Discount, receipt, size, refund
