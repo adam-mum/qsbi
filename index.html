@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My English Learning Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:'Trebuchet MS',Arial,sans-serif;
+ background:#f3f6ff;color:#26334a;line-height:1.6
+}
+header{
+ background:linear-gradient(120deg,#536de8,#8b5bd6);
+ color:white;text-align:center;padding:30px 15px
+}
+header h1{font-size:clamp(25px,5vw,42px);margin:5px}
+nav{background:#29365f;padding:12px;text-align:center}
+nav button{background:transparent;color:white;border:0;font-size:15px;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:22px}
+h2{color:#4358b5}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px
+}
+.grade{
+ border:0;border-radius:18px;padding:22px 12px;min-height:155px;
+ cursor:pointer;box-shadow:0 5px 12px #25345b18;color:#26334a;transition:.2s
+}
+.grade:hover,.topic:hover{
+ transform:translateY(-4px);box-shadow:0 8px 18px #25345b25
+}
+.grade .emoji{font-size:48px;display:block}
+.grade strong{display:block;font-size:20px;margin-top:8px}
+.grade small{display:block;margin-top:5px}
+.kids .grade:nth-child(6n+1){background:#ffe3a9}
+.kids .grade:nth-child(6n+2){background:#ffd9e7}
+.kids .grade:nth-child(6n+3){background:#d8f4d5}
+.kids .grade:nth-child(6n+4){background:#d9e9ff}
+.kids .grade:nth-child(6n+5){background:#eee0ff}
+.kids .grade:nth-child(6n){background:#fff0c9}
+.older .grade{background:white;border:2px solid #e1e6ff}
+.panel{
+ background:white;border-radius:17px;padding:22px;margin:18px 0;
+ box-shadow:0 4px 15px #25345b12
+}
+.hidden{display:none}
+.topic{
+ background:white;border:1px solid #e1e6f5;border-radius:13px;
+ padding:16px;text-align:left;cursor:pointer;transition:.2s
+}
+.topic b{display:block;color:#4358b5;font-size:16px}
+.topic span{font-size:13px;color:#71809a}
+.action{
+ display:inline-block;background:#536de8;color:white;padding:10px 15px;
+ border:0;border-radius:9px;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0
+}
+.secondary{background:#e9edff;color:#354caa}
+input{
+ padding:11px;border:1px solid #ccd4e8;border-radius:8px;max-width:100%
+}
+#lessonTitle{font-size:23px;color:#4358b5}
+#fileStatus{margin:12px 0;color:#397448}
+.students{background:#f0f3ff;padding:12px;border-radius:10px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#778}
+@media(max-width:600px){
+ main{padding:12px}.panel{padding:16px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div style="font-size:42px">🌈 📚 ✏️</div>
+ <h1>My English Learning Hub</h1>
+ <p>Explore lessons, presentations and English activities!</p>
+</header>
+
+<nav>
+ <button onclick="home()">🏠 Home / All Grades</button>
+</nav>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="homePage">
+ <h2>Choose Your Grade</h2>
+ <p>Select your class to open its book, topics and presentations.</p>
+
+ <h3>🌟 Primary School – Grades 1–5</h3>
+ <div class="grid kids" id="youngGrades"></div>
+
+ <h3 style="margin-top:28px">📚 Secondary and High School – Grades 6–11</h3>
+ <div class="grid older" id="olderGrades"></div>
+</section>
+
+<!-- GRADE PAGE -->
+<section id="gradePage" class="hidden">
+ <button class="action secondary" onclick="home()">← All Grades</button>
+
+ <div class="panel">
+  <h2 id="gradeHeading"></h2>
+  <p id="bookName"></p>
+  <div id="studentNames"></div>
+  <p>Choose a topic to open its lesson and presentation.</p>
+ </div>
+
+ <div class="grid" id="topicList"></div>
+
+ <div id="addTopic" class="panel hidden">
+  <h3>➕ Add a topic</h3>
+  <input id="newTopic" placeholder="Enter your lesson topic">
+  <button class="action" onclick="addCustomTopic()">Add Topic</button>
+ </div>
+</section>
+
+<!-- INDIVIDUAL LESSON PAGE -->
+<section id="lessonPage" class="hidden">
+ <button class="action secondary" onclick="backToTopics()">← Back to Topics</button>
+
+ <div class="panel">
+  <h2 id="lessonGrade"></h2>
+  <p id="lessonTitle"></p>
+  <p>Upload and manage the presentation for this specific lesson.</p>
+
+  <hr>
+
+  <h3>📂 Lesson Presentation</h3>
+  <p>Select a PowerPoint or PDF file for this topic.</p>
+
+  <input type="file" id="presentation" accept=".ppt,.pptx,.pdf">
+
+  <br>
+  <button class="action" onclick="savePresentation()">Save Presentation</button>
+
+  <p id="fileStatus">No presentation saved for this topic yet.</p>
+  <div id="fileActions"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ My English Learning Hub · Learn something new every day! 🌟
+</footer>
+
+<script>
+
+// =====================================
+// 1. GRADE BOOKS AND TOPICS
+// =====================================
+
+const common=[
+"What's this?","Playtime","This is my nose!","He's a hero!",
+"Where's the ball?","Billy's teddy","Are these his trousers?",
+"Where's Grandma?","Lunchtime","Getting dressed","Playing outside",
+"A new friend!","I like monkeys!","Dinnertime!","Tidy up",
+"Action boy can run!","Let's play ball!","Finding things",
+"Family","Wild animals","At my school"
+];
+
+const data={
+
+1:{
+ book:"Primary English – Grade 1",
+ topics:common
+},
+
+2:{
+ book:"Primary English – Grade 2",
+ topics:common
+},
+
+3:{
+ book:"Primary English – Grade 3",
+ topics:common
+},
+
+4:{
+ book:"Primary English – Grade 4",
+ topics:[
+ "They're from Australia",
+ "My weekend",
+ "My things",
+ "We're having fun at the beach",
+ "A naughty monkey",
+ "Jim's day",
+ "Places to go",
+ "I'd like a melon",
+ "What's the fastest animal in the world?",
+ "In the park",
+ "In the museum",
+ "A clever baby",
+ "The ancient Egyptians",
+ "Did you have a good day at school?",
+ "Our holiday"
+ ]
+},
+
+5:{
+ book:"Primary English – Grade 5",
+ topics:[
+ "Home and Away",
+ "Living Things",
+ "Values",
+ "The World of Work",
+ "Creativity",
+ "Reading for Pleasure",
+ "Fantasy World",
+ "Sports",
+ "Holidays"
+ ]
+},
+
+6:{
+ book:"Excel 6",
+ topics:[
+ "September: Our Class",
+ "October: Heroes",
+ "November: The Local Area",
+ "December: Drama and Comedy",
+ "January: Health",
+ "February: Travel and Holidays",
+ "March: Reading (Reading for Pleasure)",
+ "April: Neighbors",
+ "May: Transport"
+ ]
+},
+
+7:{
+ book:"Excel 7",
+ topics:[
+ "September: Hobbies and Leisure",
+ "October: Communication and Technology",
+ "November: Holidays and Travel",
+ "December: Space and Earth",
+ "January: Reading (Reading for Pleasure)",
+ "February: Entertainment and Media",
+ "March: Natural Disasters",
+ "April: Healthy Habits",
+ "May: Clothing and Fashion"
+ ]
+},
+
+8:{
+ book:"Excel 8",
+ topics:[
+ "September: The World Around Us",
+ "October: Everyday Life and Shopping",
+ "November: Entertainment and Media",
+ "December: Sports, Health, and Physical Education",
+ "January: Reading (Reading for Pleasure)",
+ "February: The Natural World",
+ "March: Travel and Transport",
+ "April: Food and Drinks",
+ "May: The World of Work"
+ ]
+},
+
+9:{
+ book:"Excel 9",
+ students:[
+ "Timur Abdusabyr","Iliyas Shnarbek","Nurislam","Abubakyr",
+ "Suleiman","Iliyas Idiris","Abilay","Adilkhan",
+ "Insar","Abdurakman","Medina"
+ ],
+ topics:[
+ "Hobbies",
+ "Physical Education and Sports",
+ "The Planet, Earth, and Our Place in It",
+ "Charity and Conflict",
+ "Reading (Reading for Pleasure)",
+ "Traditions and Language",
+ "Music and Films",
+ "Travel and Tourism",
+ "Science and Technology"
+ ]
+},
+
+10:{
+ book:"Action for Kazakhstan 10",
+ students:["Khan","Abdullah","Kausar","Dauren"],
+ topics:[
+ "Section 1: Science and Scientific Phenomena",
+ "Section 2: Natural Disasters",
+ "Section 3: Virtual Reality",
+ "Section 4: The Organic and Inorganic World",
+ "Section 5: Reading for Pleasure",
+ "Section 6: The Capabilities of the Human Brain",
+ "Section 7: Advanced Technologies",
+ "Section 8: SpaceX",
+ "Section 9: Independent Scientific Project"
+ ]
+},
+
+11:{
+ book:"Action for Kazakhstan 11",
+ topics:[
+ "Section 1: Making Connections in Biology",
+ "Section 2: Research and Report on the Animal World: Bats, Eagles, Bees, and Dolphins",
+ "Section 3: The Human Brain",
+ "Section 4: Research and Report on Time-Measuring Devices",
+ "Section 5: Work and Inventions",
+ "Section 6: STEM",
+ "Section 7: Reading (Reading for Pleasure)",
+ "Section 8: The Latest Advances in Technology",
+ "Section 9: Chemistry in Clothing"
+ ]
+}
+
+};
+
+// =====================================
+// 2. GRADE CARDS
+// =====================================
+
+const icons=[
+"🧸","🎨","🦁","🚀","🦄",
+"🌍","🎮","🏆","📖","💡","🔬"
+];
+
+let currentGrade=1;
+let currentTopic="";
+
+function showGrades(){
+
+ const young=document.getElementById("youngGrades");
+ const older=document.getElementById("olderGrades");
+
+ for(let i=1;i<=11;i++){
+
+  const card=document.createElement("button");
+  card.className="grade";
+
+  card.innerHTML=`
+   <span class="emoji">${icons[i-1]}</span>
+   <strong>Grade ${i}</strong>
+   <small>${i<=5?"🌟 Let's learn and play!":data[i].book}</small>
+  `;
+
+  card.onclick=()=>openGrade(i);
+
+  (i<=5?young:older).appendChild(card);
+ }
+
+}
+
+// =====================================
+// 3. NAVIGATION
+// =====================================
+
+function home(){
+
+ document.getElementById("homePage").classList.remove("hidden");
+ document.getElementById("gradePage").classList.add("hidden");
+ document.getElementById("lessonPage").classList.add("hidden");
+
+}
+
+function openGrade(n){
+
+ currentGrade=n;
+
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("lessonPage").classList.add("hidden");
+ document.getElementById("gradePage").classList.remove("hidden");
+
+ document.getElementById("gradeHeading").textContent=
+ `${icons[n-1]} Grade ${n}`;
+
+ document.getElementById("bookName").textContent=
+ "📘 Book: "+data[n].book;
+
+ // Display student names when available
+ const students=data[n].students||[];
+
+ document.getElementById("studentNames").innerHTML=
+ students.length
+ ? `<div class="students"><strong>👨‍🎓 Students:</strong><br>${students.join(", ")}</div>`
+ : "";
+
+ // Display all topics
+ const list=document.getElementById("topicList");
+ list.innerHTML="";
+
+ data[n].topics.forEach((topic,i)=>{
+
+  const card=document.createElement("button");
+  card.className="topic";
+
+  card.innerHTML=`
+   <b>${i+1}. ${topic}</b>
+   <span>📁 Open lesson & presentation</span>
+  `;
+
+  card.onclick=()=>openLesson(topic);
+
+  list.appendChild(card);
+
+ });
+
+ // Allow additional topics in Grades 9 and 10
+ document.getElementById("addTopic").classList.toggle(
+  "hidden",n!==9&&n!==10
+ );
+
+}
+
+// =====================================
+// 4. ADD EXTRA TOPICS
+// =====================================
+
+function addCustomTopic(){
+
+ const field=document.getElementById("newTopic");
+ const value=field.value.trim();
+
+ if(!value)return;
+
+ data[currentGrade].topics.push(value);
+
+ const saved=JSON.parse(localStorage.customTopics||"{}");
+ saved[currentGrade]=data[currentGrade].topics;
+ localStorage.customTopics=JSON.stringify(saved);
+
+ field.value="";
+ openGrade(currentGrade);
+
+}
+
+// =====================================
+// 5. OPEN A LESSON
+// =====================================
+
+function openLesson(topic){
+
+ currentTopic=topic;
+
+ document.getElementById("gradePage").classList.add("hidden");
+ document.getElementById("lessonPage").classList.remove("hidden");
+
+ document.getElementById("lessonGrade").textContent=
+ `${icons[currentGrade-1]} Grade ${currentGrade} · ${data[currentGrade].book}`;
+
+ document.getElementById("lessonTitle").textContent=topic;
+
+ document.getElementById("presentation").value="";
+
+ loadPresentation();
+
+}
+
+function backToTopics(){
+ openGrade(currentGrade);
+}
+
+// =====================================
+// 6. PRESENTATION STORAGE
+// =====================================
+
+// IndexedDB stores each presentation separately
+// using its grade and topic as the unique key.
+
+let db;
+
+function openDB(){
+
+ return new Promise((resolve,reject)=>{
+
+  const request=indexedDB.open("EnglishHubFiles",1);
+
+  request.onupgradeneeded=()=>{
+   request.result.createObjectStore("presentations");
+  };
+
+  request.onsuccess=()=>{
+   db=request.result;
+   resolve();
+  };
+
+  request.onerror=()=>reject(request.error);
+
+ });
+
+}
+
+const dbReady=openDB();
+
+function fileKey(){
+ return `grade${currentGrade}_${currentTopic}`;
+}
+
+// Save presentation
+async function savePresentation(){
+
+ const file=document.getElementById("presentation").files[0];
+
+ if(!file){
+  alert("Please choose a presentation first.");
+  return;
+ }
+
+ await dbReady;
+
+ await new Promise((resolve,reject)=>{
+
+  const tx=db.transaction("presentations","readwrite");
+
+  tx.objectStore("presentations").put(file,fileKey());
+
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+
+ });
+
+ document.getElementById("fileStatus").textContent=
+ "✅ Presentation saved for this topic!";
+
+ loadPresentation();
+
+}
+
+// Load saved presentation
+async function loadPresentation(){
+
+ await dbReady;
+
+ const file=await new Promise(resolve=>{
+
+  const tx=db.transaction("presentations","readonly");
+
+  const request=tx.objectStore("presentations").get(fileKey());
+
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>resolve(null);
+
+ });
+
+ const actions=document.getElementById("fileActions");
+ actions.innerHTML="";
+
+ if(!file){
+
+  document.getElementById("fileStatus").textContent=
+  "No presentation saved for this topic yet.";
+
+  return;
+
+ }
+
+ document.getElementById("fileStatus").textContent=
+ "✅ Saved: "+file.name;
+
+ const url=URL.createObjectURL(file);
+
+ const open=document.createElement("a");
+ open.href=url;
+ open.target="_blank";
+ open.className="action";
+ open.textContent="Open Presentation";
+
+ const download=document.createElement("a");
+ download.href=url;
+ download.download=file.name;
+ download.className="action secondary";
+ download.textContent="Download Presentation";
+
+ actions.append(open,download);
+
+}
+
+// =====================================
+// 7. RESTORE CUSTOM TOPICS
+// =====================================
+
+const custom=JSON.parse(localStorage.customTopics||"{}");
+
+Object.keys(custom).forEach(grade=>{
+ data[grade].topics=custom[grade];
+});
+
+// Start website
+showGrades();
+
+</script>
+</body>
+</html>
