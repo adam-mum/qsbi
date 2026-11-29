@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Admin Dashboard | ESL Learning Hub</title>
+  <style>
+    /* ==========================================================================
+       1. THEME & BASE STYLES (Blue / Green / Yellow Accents)
+       ========================================================================== */
+    :root {
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+
+      --green: #059669;
+      --green-dark: #047857;
+      --green-soft: #ecfdf5;
+
+      --yellow-bright: #f59e0b;
+      --yellow-soft: #fffbeb;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--blue);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.85rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* ==========================================================================
+       3. BANNER & CARDS
+       ========================================================================== */
+    .banner {
+      background: linear-gradient(125deg, var(--blue-dark) 0%, var(--blue) 60%, var(--green) 100%);
+      color: #ffffff;
+      padding: 2.25rem 0;
+    }
+
+    .banner .eyebrow {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.24);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .banner h1 {
+      font-size: 1.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .banner p {
+      color: #e2e8f0;
+      max-width: 720px;
+    }
+
+    main {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--yellow-bright);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .login-card {
+      max-width: 460px;
+      margin: 0 auto 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="url"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-soft {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #bfdbfe;
+    }
+
+    .btn-soft:hover {
+      background: #dbeafe;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .status-msg {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-msg.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       4. PUBLISHED ITEMS LIST
+       ========================================================================== */
+    .list-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .pub-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      margin-right: 0.35rem;
+    }
+
+    .pill-grade {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .pill-type {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .pub-item h4 {
+      font-size: 1rem;
+      margin-top: 0.4rem;
+      word-break: break-word;
+    }
+
+    .pub-item .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION
+       ======================================================================== -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">G1–G11</span>
+        <span>ESL Learning Hub</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="lesson-view.html">Lesson View</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="admin.html" class="active">Admin</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       BANNER
+       ======================================================================== -->
+  <section class="banner">
+    <div class="container">
+      <span class="eyebrow">Teacher Portal • Grades 1–11 • 32-Week Curriculum</span>
+      <h1>Teacher Admin Dashboard</h1>
+      <p>
+        Sign in as a teacher, pick a grade and weekly lesson topic, and publish a PDF/PowerPoint file
+        or a Canva / Google Slides embed link for students automatically.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+
+      <!-- ====================================================================
+           1. TEACHER LOGIN PANEL
+           ==================================================================== -->
+      <section class="card login-card" id="loginSection">
+        <h2>Teacher Sign In</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem;">
+          Log in with your teacher account to upload files or add presentation links.
+        </p>
+
+        <form id="loginForm" style="margin-top: 1rem;">
+          <div style="margin-bottom: 0.85rem;">
+            <label for="loginEmail">Teacher Email</label>
+            <input type="email" id="loginEmail" placeholder="teacher@school.edu" required />
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-blue" style="width: 100%;">Sign In to Dashboard</button>
+        </form>
+
+        <div class="status-msg" id="loginStatus" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- ====================================================================
+           2. AUTHENTICATED TEACHER WORKSPACE
+           ==================================================================== -->
+      <div id="dashboardSection" class="hidden">
+
+        <!-- Top Teacher Bar -->
+        <div class="list-toolbar" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="pill pill-type">TEACHER SESSION ACTIVE</span>
+            <strong id="teacherEmailDisplay" style="font-size: 0.92rem;"></strong>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="logoutBtn">Log Out</button>
+        </div>
+
+        <!-- Upload / Link Form Card -->
+        <section class="card">
+          <h2>Publish Lesson Presentation (File or Canva / Slides Link)</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem;">
+            Choose the target grade and lesson week, then upload a slide file or paste a Canva/Google Slides link.
+          </p>
+
+          <form id="publishForm">
+            <div class="form-grid">
+              <div>
+                <label for="gradeSelect">Grade (1–11)</label>
+                <select id="gradeSelect" required></select>
+              </div>
+
+              <div>
+                <label for="topicSelect">Lesson Topic (Weeks 1–32)</label>
+                <select id="topicSelect" required></select>
+              </div>
+
+              <div>
+                <label for="sourceModeSelect">Presentation Source</label>
+                <select id="sourceModeSelect">
+                  <option value="file">Upload File (.pdf, .ppt, .pptx)</option>
+                  <option value="link">External Link (Canva / Google Slides)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="customTitleInput">Display Title (Optional)</label>
+                <input type="text" id="customTitleInput" placeholder="e.g., Week 1 Greetings Slides" />
+              </div>
+            </div>
+
+            <!-- File Input Mode -->
+            <div id="fileModeFields" style="margin-top: 1rem;">
+              <label for="slideFileInput">Presentation File (.pdf, .ppt, .pptx)</label>
+              <input type="file" id="slideFileInput" accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+            </div>
+
+            <!-- External Link Mode (Canva / Google Slides) -->
+            <div id="linkModeFields" class="hidden" style="margin-top: 1rem;">
+              <label for="slideUrlInput">Canva or Google Slides URL</label>
+              <input type="url" id="slideUrlInput" placeholder="https://www.canva.com/design/... or https://docs.google.com/presentation/d/..." />
+              <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;">
+                Canva links are automatically formatted with <code>?embed</code> so students can view them inline.
+              </p>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+              <button type="submit" class="btn btn-green" id="publishBtn">Publish to Students</button>
+            </div>
+          </form>
+
+          <div class="status-msg" id="publishStatus" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Manage Published Presentations Card -->
+        <section class="card">
+          <div class="list-toolbar">
+            <div>
+              <h2>Published Presentations &amp; Links</h2>
+              <p style="color: var(--muted); font-size: 0.88rem;">Review or remove presentations visible to students.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <select id="filterGradeSelect" aria-label="Filter published presentations by grade">
+                <option value="ALL">All Grades (1–11)</option>
+              </select>
+              <button type="button" class="btn btn-soft btn-sm" id="refreshListBtn">Refresh</button>
+            </div>
+          </div>
+
+          <div class="items-grid" id="publishedList">
+            <p style="color: var(--muted); font-size: 0.9rem;">Loading presentations...</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 ESL Learning Hub • Teacher Admin</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="vocabulary.html">Vocabulary</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SUPABASE AUTH, STORAGE UPLOAD, CANVA EMBED & CRUD LOGIC
+       ======================================================================== -->
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Replace these two placeholders with your actual Supabase project credentials
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const BUCKET_NAME = "presentations";
+    const TABLE_NAME = "presentations";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const weekTopics = [
+      "Greetings & Introductions", "Family & Home", "Numbers, Time & Days", "Verb 'To Be' in Action",
+      "Daily Routines & Habits", "Around Town & Directions", "Food, Markets & Ordering", "Past Simple Stories",
+      "Weather & Seasons", "Hobbies & Free Time", "Actions Happening Now", "Short Fiction & Character Traits",
+      "Comparatives & Superlatives", "Travel & Transportation", "Future Plans & Predictions", "Life Experiences (Present Perfect)",
+      "Health, Wellness & Advice", "Informational Reading: Science & Nature", "Modal Verbs of Rules & Ability", "Writing Emails & Messages",
+      "Ongoing Past Scenes (Past Continuous)", "Shopping, Prices & Bargains", "Conditional Thinking (If Clauses)", "Persuasive Speaking & Opinions",
+      "Passive Voice in Everyday News", "Paragraph Structure & Topic Sentences", "Reported Speech & Quotes", "Idioms, Phrasal Verbs & Collocations",
+      "Opinion & Argumentative Essays", "Relative Clauses & Sentence Variety", "Speaking Fluency & Exam Strategies", "Review & Assessment"
+    ];
+
+    // DOM references
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const loginForm = document.getElementById("loginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const teacherEmailDisplay = document.getElementById("teacherEmailDisplay");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const gradeSelect = document.getElementById("gradeSelect");
+    const topicSelect = document.getElementById("topicSelect");
+    const filterGradeSelect = document.getElementById("filterGradeSelect");
+    const sourceModeSelect = document.getElementById("sourceModeSelect");
+    const fileModeFields = document.getElementById("fileModeFields");
+    const linkModeFields = document.getElementById("linkModeFields");
+    const publishForm = document.getElementById("publishForm");
+    const publishBtn = document.getElementById("publishBtn");
+    const publishStatus = document.getElementById("publishStatus");
+    const publishedList = document.getElementById("publishedList");
+
+    // Populate Grade 1–11 and Week 1–32 dropdowns
+    for (let g = 1; g <= 11; g++) {
+      const opt1 = document.createElement("option");
+      opt1.value = String(g);
+      opt1.textContent = `Grade ${g}`;
+      gradeSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = String(g);
+      opt2.textContent = `Grade ${g}`;
+      filterGradeSelect.appendChild(opt2);
+    }
+
+    weekTopics.forEach((title, idx) => {
+      const w = idx + 1;
+      const opt = document.createElement("option");
+      opt.value = `week-${w}`;
+      opt.textContent = `Week ${w}: ${title}`;
+      topicSelect.appendChild(opt);
+    });
+
+    function showStatus(el, msg, isError = false) {
+      el.textContent = msg;
+      el.className = `status-msg show ${isError ? "err" : "ok"}`;
+    }
+
+    // Convert Canva or Google Slides share links into embeddable URLs
+    function toEmbedUrl(rawUrl) {
+      const trimmed = rawUrl.trim();
+      if (trimmed.includes("canva.com/design/")) {
+        if (trimmed.includes("?embed") || trimmed.includes("&embed")) return trimmed;
+        return `${trimmed}${trimmed.includes("?") ? "&" : "?"}embed`;
+      }
+      const gSlidesMatch = trimmed.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      if (gSlidesMatch) {
+        return `https://docs.google.com/presentation/d/${gSlidesMatch[1]}/embed?start=false&loop=false&delayms=3000`;
+      }
+      return trimmed;
+    }
+
+    // Extract storage object path from a Supabase public storage URL if applicable
+    function extractStoragePath(publicUrl) {
+      const marker = `/storage/v1/object/public/${BUCKET_NAME}/`;
+      const idx = publicUrl.indexOf(marker);
+      if (idx === -1) return null;
+      return decodeURIComponent(publicUrl.slice(idx + marker.length));
+    }
+
+    // Toggle between file upload and external link fields
+    sourceModeSelect.addEventListener("change", () => {
+      const isLink = sourceModeSelect.value === "link";
+      fileModeFields.classList.toggle("hidden", isLink);
+      linkModeFields.classList.toggle("hidden", !isLink);
+    });
+
+    // Auth state handler
+    async function refreshSessionUI() {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session) {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        return;
+      }
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      teacherEmailDisplay.textContent = session.user.email || "Authenticated Teacher";
+      await loadPublishedPresentations();
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        showStatus(loginStatus, `Sign in failed: ${error.message}`, true);
+        return;
+      }
+      showStatus(loginStatus, "Signed in successfully.");
+      await refreshSessionUI();
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      await refreshSessionUI();
+    });
+
+    // Publish file or link to Supabase Storage + Database
+    publishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      publishBtn.disabled = true;
+
+      const grade = Number(gradeSelect.value);
+      const topic = topicSelect.value;
+      const mode = sourceModeSelect.value;
+      const customTitle = document.getElementById("customTitleInput").value.trim();
+
+      try {
+        if (mode === "file") {
+          const fileInput = document.getElementById("slideFileInput");
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) {
+            showStatus(publishStatus, "Please select a .pdf, .ppt, or .pptx file first.", true);
+            return;
+          }
+
+          const ext = (file.name.split(".").pop() || "").toLowerCase();
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const storagePath = `grade-${grade}/${topic}/${Date.now()}-${safeName}`;
+
+          const { error: uploadErr } = await supabase.storage
+            .from(BUCKET_NAME)
+            .upload(storagePath, file, { upsert: false });
+
+          if (uploadErr) {
+            showStatus(publishStatus, `Storage upload error: ${uploadErr.message}`, true);
+            return;
+          }
+
+          const { data: pubData } = supabase.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(storagePath);
+
+          const { error: insertErr } = await supabase.from(TABLE_NAME).insert({
+            grade,
+            topic,
+            title: customTitle || file.name,
+            file_url: pubData.publicUrl,
+            file_type: ext || "file",
+            source_type: "file"
+          });
+
+          if (insertErr) {
+            showStatus(publishStatus, `Database save error: ${insertErr.message}`, true);
+            return;
+          }
+
+          showStatus(publishStatus, `Published "${customTitle || file.name}" for Grade ${grade} (${topic}).`);
+          publishForm.reset();
+        } else {
+          const rawUrl = document.getElementById("slideUrlInput").value.trim();
+          if (!rawUrl) {
+            showStatus(publishStatus, "Please paste a Canva or Google Slides URL.", true);
+            return;
+          }
+
+          const embedUrl = toEmbedUrl(rawUrl);
+          const finalTitle = customTitle || `Presentation Link (${topic})`;
+
+          const { error: insertErr } = await supabase.from(TABLE_NAME).insert({
+            grade,
+            topic,
+            title: finalTitle,
+            file_url: embedUrl,
+            file_type: "link",
+            source_type: "link"
+          });
+
+          if (insertErr) {
+            showStatus(publishStatus, `Database save error: ${insertErr.message}`, true);
+            return;
+          }
+
+          showStatus(publishStatus, `Published link "${finalTitle}" for Grade ${grade} (${topic}).`);
+          publishForm.reset();
+          sourceModeSelect.dispatchEvent(new Event("change"));
+        }
+
+        await loadPublishedPresentations();
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+
+    // Load & render published presentations
+    async function loadPublishedPresentations() {
+      publishedList.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Loading presentations...</p>`;
+
+      let query = supabase
+        .from(TABLE_NAME)
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (filterGradeSelect.value !== "ALL") {
+        query = query.eq("grade", Number(filterGradeSelect.value));
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        publishedList.innerHTML = `<p style="color: var(--danger); font-size: 0.9rem;">Could not load items: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || !data.length) {
+        publishedList.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">No presentations published for this filter yet.</p>`;
+        return;
+      }
+
+      publishedList.innerHTML = data.map((row) => {
+        const typeLabel = row.source_type === "link" ? "LINK / EMBED" : (row.file_type || "FILE").toUpperCase();
+        return `
+          <article class="pub-item">
+            <div>
+              <div>
+                <span class="pill pill-grade">Grade ${row.grade}</span>
+                <span class="pill pill-type">${typeLabel}</span>
+              </div>
+              <h4>${row.title}</h4>
+              <div class="meta">Topic: ${row.topic}</div>
+            </div>
+            <div class="item-actions">
+              <a href="${row.file_url}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Open / Preview</a>
+              <button type="button" class="btn btn-danger btn-sm" data-delete-id="${row.id}" data-file-url="${row.file_url}" data-source-type="${row.source_type}">
+                Delete
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      publishedList.querySelectorAll("[data-delete-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.deleteId;
+          const fileUrl = btn.dataset.fileUrl;
+          const sourceType = btn.dataset.sourceType;
+
+          if (sourceType === "file") {
+            const storagePath = extractStoragePath(fileUrl);
+            if (storagePath) {
+              await supabase.storage.from(BUCKET_NAME).remove([storagePath]);
+            }
+          }
+
+          const { error: delErr } = await supabase.from(TABLE_NAME).delete().eq("id", id);
+          if (delErr) {
+            showStatus(publishStatus, `Delete failed: ${delErr.message}`, true);
+            return;
+          }
+
+          showStatus(publishStatus, "Presentation removed.");
+          await loadPublishedPresentations();
+        });
+      });
+    }
+
+    filterGradeSelect.addEventListener("change", loadPublishedPresentations);
+    document.getElementById("refreshListBtn").addEventListener("click", loadPublishedPresentations);
+
+    // Initialize UI
+    refreshSessionUI();
+  </script>
+</body>
+</html>
